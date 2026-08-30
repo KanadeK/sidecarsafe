@@ -23,7 +23,6 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Topic :: Multimedia :: Graphics",
   "Topic :: System :: Archiving",
-  "Typing :: Typed",
 ]
 dependencies = []
 

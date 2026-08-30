@@ -36,7 +36,7 @@ installation.
 
 ```console
 uv sync --all-extras --locked
-uv run sidecarsafe audit examples/mixed-library --out demo-report
+uv run sidecarsafe audit examples/clean-library --out demo-report
 uv run python scripts/check.py
 uv run python scripts/build_release.py --output release
 ```
@@ -44,7 +44,7 @@ uv run python scripts/build_release.py --output release
 Installed acceptance command:
 
 ```console
-sidecarsafe audit mixed-library --out sidecarsafe-report
+sidecarsafe audit clean-library --out sidecarsafe-report
 ```
 
 ## Project structure
@@ -75,8 +75,8 @@ Recognized sidecars:
 - Lightroom/Camera Raw companion: `<basename>.acr`, treated as opaque data.
 
 When a same-basename sidecar has multiple possible sources, the engine may resolve it only
-with explicit XMP evidence such as `photoshop:SidecarForExtension`,
-`xmpMM:PreservedFileName`, or a documented raw filename field. Otherwise it reports the
+with explicit XMP evidence such as `photoshop:SidecarForExtension` or the documented
+Camera Raw `crs:RawFileName` field. Otherwise it reports the
 relationship as ambiguous. It never picks a candidate by extension preference alone.
 
 ## Finding contract
@@ -131,8 +131,9 @@ def relative_key(path: Path, root: Path) -> str:
 - Committed synthetic fixtures cover a clean mixed Lightroom/darktable directory and a
   blocking migration directory.
 - Minimum 90% branch coverage; no skipped tests.
-- Final gate runs tests, Ruff, strict mypy, the zero-runtime-dependency contract, artifact build,
-  clean wheel installation, installed CLI version, and installed-fixture acceptance.
+- Final gate runs tests, Ruff, strict mypy, the zero-runtime-dependency contract,
+  artifact build, clean wheel installation, installed CLI version, and installed-fixture
+  acceptance.
 
 ## Boundaries
 

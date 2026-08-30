@@ -98,6 +98,10 @@
       "source": "DUAL/DUAL.ARW"
     }
   ],
+  "policy": {
+    "blocked": true,
+    "fail_on": "error"
+  },
   "schema": "sidecarsafe-audit",
   "schema_version": 1,
   "summary": {

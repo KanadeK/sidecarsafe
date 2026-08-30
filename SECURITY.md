@@ -28,6 +28,8 @@ private paths.
 - XMP is capped at 1 MiB and rejects DOCTYPE/ENTITY declarations.
 - ACR remains opaque.
 - HTML is script-free and escapes paths and messages.
+- CSV formula-like path cells receive a leading apostrophe for spreadsheet safety;
+  `inventory.json` remains the exact-path machine authority.
 - Reports intentionally contain relative filenames, which can still be sensitive. Review
   a report before sharing it.
 

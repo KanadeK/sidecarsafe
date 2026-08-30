@@ -13,6 +13,8 @@ not photo families.
   beside the XMP file: <https://helpx.adobe.com/lightroom-classic/desktop/organize-photos-in-lightroom-classic/create-xmp-acr-files.html>
 - Adobe's XMP overview explicitly notes that separately stored metadata introduces
   problems that embedding avoids: <https://developer.adobe.com/xmp/docs/xmp-specifications/>
+- Adobe's Camera Raw namespace defines `crs:RawFileName` as the raw file name rather than
+  a complete path: <https://developer.adobe.com/xmp/docs/xmp-namespaces/crs/>
 - darktable stores edit history beside the source as
   `<basename>.<extension>.xmp`, and numbered duplicate edits as
   `<basename>_<number>.<extension>.xmp`:

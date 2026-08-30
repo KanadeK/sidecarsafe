@@ -7,7 +7,10 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 MAX_XMP_BYTES = 1024 * 1024
-_FILENAME_FIELDS = {"PreservedFileName", "RawFileName"}
+_PHOTOSHOP_NAMESPACE = "http://ns.adobe.com/photoshop/1.0/"
+_CAMERA_RAW_NAMESPACE = "http://ns.adobe.com/camera-raw-settings/1.0/"
+_EXTENSION_FIELD = f"{{{_PHOTOSHOP_NAMESPACE}}}SidecarForExtension"
+_RAW_FILENAME_FIELD = f"{{{_CAMERA_RAW_NAMESPACE}}}RawFileName"
 
 
 class XmpReadError(ValueError):
@@ -22,10 +25,6 @@ class XmpEvidence:
     filename_hints: tuple[str, ...]
 
 
-def _local_name(name: str) -> str:
-    return name.rsplit("}", 1)[-1].rsplit(":", 1)[-1]
-
-
 def _append_unique(values: list[str], value: str) -> None:
     clean = value.strip()
     if clean and clean not in values:
@@ -33,10 +32,11 @@ def _append_unique(values: list[str], value: str) -> None:
 
 
 def read_xmp_evidence(path: Path) -> XmpEvidence:
-    """Read documented filename hints without exposing unrelated metadata."""
+    """Read recognized filename hints without exposing unrelated metadata."""
 
     try:
-        payload = path.read_bytes()
+        with path.open("rb") as stream:
+            payload = stream.read(MAX_XMP_BYTES + 1)
     except OSError as error:
         detail = error.strerror or type(error).__name__
         raise XmpReadError(f"cannot read XMP: {detail}") from error
@@ -44,7 +44,7 @@ def read_xmp_evidence(path: Path) -> XmpEvidence:
     if len(payload) > MAX_XMP_BYTES:
         raise XmpReadError(f"XMP is larger than {MAX_XMP_BYTES} bytes")
 
-    upper = payload.upper()
+    upper = payload.replace(b"\x00", b"").upper()
     if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:
         raise XmpReadError("XMP contains a forbidden DOCTYPE or ENTITY declaration")
 
@@ -57,17 +57,13 @@ def read_xmp_evidence(path: Path) -> XmpEvidence:
     filename_hints: list[str] = []
     for element in root.iter():
         fields = [*element.attrib.items()]
-        if element.text and _local_name(element.tag) in {
-            "SidecarForExtension",
-            *_FILENAME_FIELDS,
-        }:
+        if element.text and element.tag in {_EXTENSION_FIELD, _RAW_FILENAME_FIELD}:
             fields.append((element.tag, element.text))
 
         for raw_name, raw_value in fields:
-            field = _local_name(raw_name)
-            if field == "SidecarForExtension":
+            if raw_name == _EXTENSION_FIELD:
                 _append_unique(extension_hints, raw_value.lstrip(".").casefold())
-            elif field in _FILENAME_FIELDS:
+            elif raw_name == _RAW_FILENAME_FIELD:
                 _append_unique(filename_hints, raw_value)
 
     if len(extension_hints) > 1:

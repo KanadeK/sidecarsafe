@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from sidecarsafe import __version__
@@ -56,6 +57,13 @@ def test_fail_on_warning_can_gate_incomplete_acr_family(tmp_path: Path) -> None:
 
     assert default == 0
     assert strict == 1
+    strict_inventory = json.loads(
+        (tmp_path / "strict-report" / "inventory.json").read_text(encoding="utf-8")
+    )
+    assert strict_inventory["policy"] == {"blocked": True, "fail_on": "warning"}
+    assert "<h1>BLOCKED</h1>" in (tmp_path / "strict-report" / "report.html").read_text(
+        encoding="utf-8"
+    )
 
 
 def test_require_sidecar_is_a_real_failure_policy(tmp_path: Path) -> None:

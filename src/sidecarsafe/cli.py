@@ -9,6 +9,7 @@ from pathlib import Path
 
 from sidecarsafe import __version__
 from sidecarsafe.audit import audit_tree
+from sidecarsafe.model import Severity, is_blocked
 from sidecarsafe.reports import REPORT_FILENAMES, write_report_bundle
 
 
@@ -41,16 +42,15 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _run_audit(arguments: argparse.Namespace) -> int:
+    fail_on = Severity(arguments.fail_on)
     try:
         result = audit_tree(arguments.root, require_sidecar=arguments.require_sidecar)
-        write_report_bundle(result, arguments.out)
+        write_report_bundle(result, arguments.out, fail_on=fail_on)
     except (OSError, ValueError) as error:
         print(f"sidecarsafe: {error}", file=sys.stderr)
         return 2
 
-    blocked = result.error_count > 0 or (
-        arguments.fail_on == "warning" and result.warning_count > 0
-    )
+    blocked = is_blocked(result, fail_on)
     state = "BLOCKED" if blocked else "PASS"
     print(
         f"{state}: {len(result.groups)} group(s), "

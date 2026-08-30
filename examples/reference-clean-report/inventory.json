@@ -38,6 +38,10 @@
       "source": "lightroom/PORTRAIT.ARW"
     }
   ],
+  "policy": {
+    "blocked": false,
+    "fail_on": "error"
+  },
   "schema": "sidecarsafe-audit",
   "schema_version": 1,
   "summary": {

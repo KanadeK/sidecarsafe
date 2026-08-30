@@ -29,7 +29,7 @@ uv run sidecarsafe audit examples/blocked-library --out blocked-report
 第二条命令按设计返回退出码 `1`，但仍会生成完整证据：
 
 - `inventory.json`：稳定 schema、分组、发现与摘要；
-- `groups.csv`：每个原片与伴随文件的同搬运关系；
+- `groups.csv`：每个原片与伴随文件的同搬运关系；疑似表格公式的单元格会加安全前缀；
 - `copy-together.txt`：给人直接检查的分组与隔离清单；
 - `report.html`：不含脚本、可离线打开的审计报告。
 

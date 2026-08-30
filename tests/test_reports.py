@@ -73,6 +73,23 @@ def test_html_escapes_untrusted_paths(tmp_path: Path) -> None:
     assert "<script" not in html.casefold()
 
 
+def test_csv_neutralizes_spreadsheet_formulas_but_json_keeps_exact_paths(
+    tmp_path: Path,
+) -> None:
+    touch(tmp_path / "=1+1.NEF")
+    touch(tmp_path / "=1+1.xmp", XMP_TEMPLATE.format(attributes=""))
+    output = tmp_path / "report"
+
+    write_report_bundle(audit_tree(tmp_path), output)
+
+    groups = (output / "groups.csv").read_text(encoding="utf-8")
+    assert "'=1+1.NEF" in groups
+    assert "'=1+1.xmp" in groups
+    inventory = json.loads((output / "inventory.json").read_text(encoding="utf-8"))
+    assert inventory["groups"][0]["source"] == "=1+1.NEF"
+    assert inventory["groups"][0]["members"][0]["path"] == "=1+1.xmp"
+
+
 def test_existing_output_is_never_overwritten(tmp_path: Path) -> None:
     touch(tmp_path / "FRAME.NEF")
     output = tmp_path / "existing"

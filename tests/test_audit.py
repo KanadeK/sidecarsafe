@@ -89,6 +89,24 @@ def test_contradictory_xmp_evidence_is_an_error(tmp_path: Path) -> None:
     assert result.error_count == 1
 
 
+def test_raw_filename_evidence_with_no_candidate_is_an_error(tmp_path: Path) -> None:
+    touch(tmp_path / "FRAME.ARW")
+    touch(
+        tmp_path / "FRAME.xmp",
+        """<x:xmpmeta xmlns:x='adobe:ns:meta/'
+ xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'
+ xmlns:crs='http://ns.adobe.com/camera-raw-settings/1.0/'>
+ <rdf:RDF><rdf:Description crs:RawFileName='OTHER.ARW' /></rdf:RDF>
+</x:xmpmeta>
+""",
+    )
+
+    result = audit_tree(tmp_path)
+
+    assert "SS004" in codes(result)
+    assert result.unresolved_sidecars == ("FRAME.xmp",)
+
+
 def test_reports_orphan_sidecar(tmp_path: Path) -> None:
     touch(tmp_path / "LOST.xmp", XMP_TEMPLATE.format(attributes=""))
 

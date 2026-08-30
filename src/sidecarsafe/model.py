@@ -59,3 +59,11 @@ class AuditResult:
     @property
     def warning_count(self) -> int:
         return sum(item.severity is Severity.WARNING for item in self.findings)
+
+
+def is_blocked(result: AuditResult, fail_on: Severity) -> bool:
+    """Return the single authoritative gate state for an audit and policy."""
+
+    return result.error_count > 0 or (
+        fail_on is Severity.WARNING and result.warning_count > 0
+    )

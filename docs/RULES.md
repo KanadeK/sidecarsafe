@@ -18,12 +18,13 @@ Rules are evaluated within one directory.
    numbered darktable duplicate.
 3. `<name>.xmp` targets supported source files whose stem is `<name>`, following the
    Lightroom convention.
-4. If rule 3 produces more than one candidate, `SidecarForExtension`,
-   `PreservedFileName`, or `RawFileName` may narrow the set. A unique candidate is required.
+4. If rule 3 produces more than one candidate, namespaced `SidecarForExtension` or
+   Camera Raw `RawFileName` may narrow the set. A unique candidate is required.
 5. A hint that contradicts the available candidates blocks the sidecar; it is not ignored.
 
-XMP is limited to 1 MiB for v0.1.0. DOCTYPE and ENTITY declarations are rejected before
-XML parsing. Only pairing fields are retained; other metadata values never enter a report.
+XMP reads are hard-limited to 1 MiB for v0.1.0. DOCTYPE and ENTITY declarations are
+rejected before XML parsing, including UTF-16/32 encodings. Only pairing fields from their
+known namespaces are retained; other metadata values never enter a report.
 
 ## ACR rules
 

@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from sidecarsafe.model import AuditResult, FileGroup, Finding
+from sidecarsafe.model import AuditResult, FileGroup, Finding, Severity, is_blocked
 
 REPORT_FILENAMES = (
     "inventory.json",
@@ -47,12 +47,18 @@ def _group_dict(index: int, group: FileGroup) -> dict[str, Any]:
     }
 
 
-def result_document(result: AuditResult) -> dict[str, Any]:
+def result_document(
+    result: AuditResult, *, fail_on: Severity = Severity.ERROR
+) -> dict[str, Any]:
     """Create the versioned JSON-compatible report document."""
 
     return {
         "schema": "sidecarsafe-audit",
         "schema_version": result.schema_version,
+        "policy": {
+            "fail_on": fail_on.value,
+            "blocked": is_blocked(result, fail_on),
+        },
         "summary": {
             "recognized_files": result.scanned_file_count,
             "groups": len(result.groups),
@@ -69,13 +75,22 @@ def result_document(result: AuditResult) -> dict[str, Any]:
     }
 
 
-def _inventory_text(result: AuditResult) -> str:
+def _inventory_text(result: AuditResult, fail_on: Severity) -> str:
     return (
         json.dumps(
-            result_document(result), ensure_ascii=False, indent=2, sort_keys=True
+            result_document(result, fail_on=fail_on),
+            ensure_ascii=False,
+            indent=2,
+            sort_keys=True,
         )
         + "\n"
     )
+
+
+def _spreadsheet_safe_path(value: str) -> str:
+    if value.lstrip().startswith(("=", "+", "-", "@")):
+        return "'" + value
+    return value
 
 
 def _groups_csv(result: AuditResult) -> str:
@@ -84,13 +99,14 @@ def _groups_csv(result: AuditResult) -> str:
     writer.writerow(["group_id", "source", "path", "role", "relation", "version"])
     for index, group in enumerate(result.groups, start=1):
         group_id = f"group-{index:03d}"
-        writer.writerow([group_id, group.source, group.source, "source", "source", ""])
+        safe_source = _spreadsheet_safe_path(group.source)
+        writer.writerow([group_id, safe_source, safe_source, "source", "source", ""])
         for member in group.members:
             writer.writerow(
                 [
                     group_id,
-                    group.source,
-                    member.path,
+                    safe_source,
+                    _spreadsheet_safe_path(member.path),
                     member.role,
                     member.relation,
                     "" if member.version is None else member.version,
@@ -145,8 +161,8 @@ def _group_html(index: int, group: FileGroup) -> str:
     )
 
 
-def _report_html(result: AuditResult) -> str:
-    state = "BLOCKED" if result.error_count else "PASS"
+def _report_html(result: AuditResult, fail_on: Severity) -> str:
+    state = "BLOCKED" if is_blocked(result, fail_on) else "PASS"
     findings = "".join(_finding_html(item) for item in result.findings)
     if not findings:
         findings = "<p>No findings.</p>"
@@ -193,17 +209,22 @@ code {{ overflow-wrap: anywhere; }}
 """
 
 
-def write_report_bundle(result: AuditResult, output: Path) -> None:
+def write_report_bundle(
+    result: AuditResult,
+    output: Path,
+    *,
+    fail_on: Severity = Severity.ERROR,
+) -> None:
     """Publish all reports together and refuse an existing destination."""
 
-    if output.exists():
+    if output.exists() or output.is_symlink():
         raise FileExistsError(f"output already exists: {output}")
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = Path(tempfile.mkdtemp(prefix=f".{output.name}.tmp-", dir=output.parent))
     published = False
     try:
         (temporary / "inventory.json").write_text(
-            _inventory_text(result), encoding="utf-8", newline=""
+            _inventory_text(result, fail_on), encoding="utf-8", newline=""
         )
         (temporary / "groups.csv").write_text(
             _groups_csv(result), encoding="utf-8", newline=""
@@ -212,7 +233,7 @@ def write_report_bundle(result: AuditResult, output: Path) -> None:
             _copy_together_text(result), encoding="utf-8", newline=""
         )
         (temporary / "report.html").write_text(
-            _report_html(result), encoding="utf-8", newline=""
+            _report_html(result, fail_on), encoding="utf-8", newline=""
         )
         temporary.replace(output)
         published = True

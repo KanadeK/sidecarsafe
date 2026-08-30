@@ -107,13 +107,14 @@ The output path must not exist. SidecarSafe publishes these four files together:
 | File | Contract |
 | --- | --- |
 | `inventory.json` | Versioned result, stable finding codes, groups, summary, unresolved sidecars |
-| `groups.csv` | One source/member row per copy-together group |
+| `groups.csv` | One source/member row per group; formula-like cells are neutralized for spreadsheets |
 | `copy-together.txt` | Human-readable handoff list and unresolved quarantine |
 | `report.html` | Standalone, escaped, script-free review report |
 
 All reported paths are relative to the scanned root with `/` separators. Reports
 contain no image bytes, XMP values, EXIF, absolute source directory, or content
-hashes.
+hashes. `inventory.json` keeps exact literal paths; a leading apostrophe in a
+formula-like CSV cell is a spreadsheet-safety prefix, not part of the filename.
 
 ### Policies
 

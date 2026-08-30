@@ -70,14 +70,9 @@ def _relative(path: Path, root: Path) -> str:
     return path.relative_to(root).as_posix()
 
 
-def _same_stem_sources(sidecar: str, sources: tuple[str, ...]) -> tuple[str, ...]:
-    parent = Path(sidecar).parent
-    stem = Path(sidecar).stem.casefold()
-    return tuple(
-        source
-        for source in sources
-        if Path(source).parent == parent and Path(source).stem.casefold() == stem
-    )
+def _stem_key(path: str) -> tuple[str, str]:
+    parsed = Path(path)
+    return parsed.parent.as_posix().casefold(), parsed.stem.casefold()
 
 
 def _select_with_evidence(
@@ -112,23 +107,30 @@ def _select_with_evidence(
             )
 
     if evidence is not None and evidence.filename_hints:
+        used_evidence = True
         filename_matches = {
             item
             for item in candidates
             if Path(item).name.casefold()
             in {hint.casefold() for hint in evidence.filename_hints}
         }
-        if filename_matches:
-            used_evidence = True
-            selected &= filename_matches
-            if not selected:
-                return None, Finding(
-                    "SS004",
-                    Severity.ERROR,
-                    sidecar,
-                    "XMP filename and extension evidence select different sources",
-                    candidates,
-                )
+        if not filename_matches:
+            return None, Finding(
+                "SS004",
+                Severity.ERROR,
+                sidecar,
+                "XMP RawFileName contradicts the available source files",
+                candidates,
+            )
+        selected &= filename_matches
+        if not selected:
+            return None, Finding(
+                "SS004",
+                Severity.ERROR,
+                sidecar,
+                "XMP filename and extension evidence select different sources",
+                candidates,
+            )
 
     if len(selected) == 1:
         return next(iter(selected)), None
@@ -165,8 +167,10 @@ def audit_tree(root: Path, *, require_sidecar: bool = False) -> AuditResult:
         if path.suffix.casefold() in SOURCE_EXTENSIONS
     )
     source_lookup: dict[str, list[str]] = defaultdict(list)
+    stem_lookup: dict[tuple[str, str], list[str]] = defaultdict(list)
     for source in sources:
         source_lookup[source.casefold()].append(source)
+        stem_lookup[_stem_key(source)].append(source)
 
     xmp_files = tuple(
         (relative, path)
@@ -217,7 +221,7 @@ def audit_tree(root: Path, *, require_sidecar: bool = False) -> AuditResult:
                     version = int(duplicate.group("version"))
 
         if not candidates:
-            candidates = _same_stem_sources(sidecar, sources)
+            candidates = tuple(stem_lookup.get(_stem_key(sidecar), ()))
             relation = "lightroom-xmp"
 
         selected, finding = _select_with_evidence(sidecar, candidates, evidence)
@@ -232,7 +236,7 @@ def audit_tree(root: Path, *, require_sidecar: bool = False) -> AuditResult:
         target_without_acr = sidecar[:-4]
         candidates = tuple(source_lookup.get(target_without_acr.casefold(), ()))
         if not candidates:
-            candidates = _same_stem_sources(sidecar, sources)
+            candidates = tuple(stem_lookup.get(_stem_key(sidecar), ()))
 
         with_xmp = tuple(
             source
