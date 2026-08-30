@@ -2,11 +2,11 @@
 
 - [x] Research local overlap, user history, current workflow pain, and representative competitors.
 - [x] Write the six-part specification, boundaries, success criteria, plan, and tasks.
-- [ ] Add failing tests for documented XMP/ACR pairing and unsafe inputs.
-- [ ] Implement the domain model, XMP evidence reader, and pairing engine.
-- [ ] Add failing tests and implementation for audit findings and required-sidecar policy.
-- [ ] Add failing tests and implementation for deterministic JSON/CSV/text/HTML reports.
-- [ ] Add failing tests and implementation for CLI exit codes and transactional output.
+- [x] Add failing tests for documented XMP/ACR pairing and unsafe inputs.
+- [x] Implement the domain model, XMP evidence reader, and pairing engine.
+- [x] Add failing tests and implementation for audit findings and required-sidecar policy.
+- [x] Add failing tests and implementation for deterministic JSON/CSV/text/HTML reports.
+- [x] Add failing tests and implementation for CLI exit codes and transactional output.
 - [ ] Commit clean and blocking examples with expected behavior.
 - [ ] Complete README, architecture, rules, repair guide, security policy, contribution guide, changelog, and release notes.
 - [ ] Add locked development environment, release builder, CI matrix, and tag Release workflow.

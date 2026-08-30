@@ -38,7 +38,8 @@ def read_xmp_evidence(path: Path) -> XmpEvidence:
     try:
         payload = path.read_bytes()
     except OSError as error:
-        raise XmpReadError(f"cannot read XMP: {error}") from error
+        detail = error.strerror or type(error).__name__
+        raise XmpReadError(f"cannot read XMP: {detail}") from error
 
     if len(payload) > MAX_XMP_BYTES:
         raise XmpReadError(f"XMP is larger than {MAX_XMP_BYTES} bytes")
