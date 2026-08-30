@@ -40,7 +40,6 @@ dev = [
   "build>=1.2.2,<2",
   "hatchling>=1.27,<2",
   "mypy>=1.15,<2",
-  "pip-audit>=2.7,<3",
   "pytest>=8.3,<10",
   "pytest-cov>=6,<8",
   "ruff>=0.9,<1",

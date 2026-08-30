@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Verify and publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.0.1
+
+      - name: Install locked development environment
+        run: uv sync --locked
+
+      - name: Match tag to package version
+        shell: bash
+        run: |
+          package_version="$(uv run --no-sync python -c 'from sidecarsafe import __version__; print(__version__)')"
+          test "${GITHUB_REF_NAME}" = "v${package_version}"
+          test -f "docs/release-notes-${GITHUB_REF_NAME}.md"
+
+      - name: Run release-equivalent checks
+        run: uv run --no-sync python scripts/check.py
+
+      - name: Build release assets
+        run: uv run --no-sync python scripts/build_release.py --output release
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3.0.3
+        with:
+          body_path: docs/release-notes-${{ github.ref_name }}.md
+          fail_on_unmatched_files: true
+          make_latest: true
+          files: |
+            release/sidecarsafe-*.whl
+            release/sidecarsafe-*.tar.gz
+            release/sidecarsafe-*-examples.zip
+            release/SHA256SUMS.txt

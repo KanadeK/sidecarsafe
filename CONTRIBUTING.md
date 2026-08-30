@@ -27,7 +27,7 @@ full gate, and confirm author identity uses the intended public noreply address.
 ## Full gate
 
 `uv run python scripts/check.py` must pass without skipped tests. It runs branch coverage,
-Ruff lint/format, strict mypy, runtime dependency audit, artifact construction, a fresh
+Ruff lint/format, strict mypy, the zero-runtime-dependency contract, artifact construction, a fresh
 wheel install, version verification, and installed CLI acceptance against both examples.
 
 When the gate fails, repair the root cause and rerun the whole command. Do not lower

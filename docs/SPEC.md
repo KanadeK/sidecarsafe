@@ -131,7 +131,7 @@ def relative_key(path: Path, root: Path) -> str:
 - Committed synthetic fixtures cover a clean mixed Lightroom/darktable directory and a
   blocking migration directory.
 - Minimum 90% branch coverage; no skipped tests.
-- Final gate runs tests, Ruff, strict mypy, runtime dependency audit, artifact build,
+- Final gate runs tests, Ruff, strict mypy, the zero-runtime-dependency contract, artifact build,
   clean wheel installation, installed CLI version, and installed-fixture acceptance.
 
 ## Boundaries

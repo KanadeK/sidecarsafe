@@ -173,7 +173,7 @@ uv run python scripts/check.py
 ```
 
 `scripts/check.py` is the release-equivalent gate: branch coverage, lint,
-formatting, strict types, runtime dependency audit, wheel/sdist/example archive,
+formatting, strict types, the zero-runtime-dependency contract, wheel/sdist/example archive,
 fresh wheel installation, version check, and installed clean/blocking examples.
 
 The design contract is [docs/SPEC.md](docs/SPEC.md). Contribution scope and the
