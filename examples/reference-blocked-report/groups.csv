@@ -1,0 +1,10 @@
+group_id,source,path,role,relation,version
+group-001,ACRONLY.NEF,ACRONLY.NEF,source,source,
+group-001,ACRONLY.NEF,ACRONLY.acr,acr,lightroom-acr,
+group-002,AMBIG/FRAME.ARW,AMBIG/FRAME.ARW,source,source,
+group-003,AMBIG/FRAME.JPG,AMBIG/FRAME.JPG,source,source,
+group-004,BROKEN/BROKEN.NEF,BROKEN/BROKEN.NEF,source,source,
+group-004,BROKEN/BROKEN.NEF,BROKEN/BROKEN.xmp,xmp,lightroom-xmp,
+group-005,DUAL/DUAL.ARW,DUAL/DUAL.ARW,source,source,
+group-005,DUAL/DUAL.ARW,DUAL/DUAL.ARW.xmp,xmp,darktable-primary,
+group-005,DUAL/DUAL.ARW,DUAL/DUAL.xmp,xmp,lightroom-xmp,

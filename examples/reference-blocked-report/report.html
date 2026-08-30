@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SidecarSafe audit</title>
+<style>
+:root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+body { max-width: 72rem; margin: 0 auto; padding: 2rem; line-height: 1.5; }
+.summary { display: flex; gap: 1rem; flex-wrap: wrap; padding: 1rem;
+  border: 2px solid; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+th, td { text-align: left; vertical-align: top; padding: .45rem;
+  border-bottom: 1px solid #8886; }
+.finding { border-left: .35rem solid #d97706; padding: .2rem 1rem; margin: 1rem 0; }
+.finding.error { border-color: #dc2626; }
+code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header><p>Read-only XMP/ACR migration evidence</p><h1>BLOCKED</h1></header>
+<div class="summary">
+<span>5 group(s)</span><span>3 error(s)</span>
+<span>2 warning(s)</span>
+<span>2 unresolved sidecar(s)</span>
+</div>
+<h2>Findings</h2><article class="finding warning"><h3>SS007 · ACRONLY.NEF</h3><p>ACR companion is present without a paired XMP sidecar</p><ul><li>ACRONLY.acr</li></ul></article><article class="finding error"><h3>SS002 · AMBIG/FRAME.xmp</h3><p>sidecar matches multiple source photos and has no decisive XMP evidence</p><ul><li>AMBIG/FRAME.ARW</li><li>AMBIG/FRAME.JPG</li></ul></article><article class="finding error"><h3>SS003 · BROKEN/BROKEN.xmp</h3><p>XMP is not well-formed XML: unbound prefix: line 1, column 0</p></article><article class="finding warning"><h3>SS006 · DUAL/DUAL.ARW</h3><p>source has multiple primary XMP sidecars from competing conventions</p><ul><li>DUAL/DUAL.ARW.xmp</li><li>DUAL/DUAL.xmp</li></ul></article><article class="finding error"><h3>SS001 · LOST.xmp</h3><p>sidecar has no source photo under a documented naming rule</p></article>
+<h2>Unresolved sidecars</h2><ul><li>AMBIG/FRAME.xmp</li><li>LOST.xmp</li></ul>
+<h2>Copy-together groups</h2><section><h3>group-001</h3><table><thead><tr><th>Role</th><th>Relation</th><th>Path</th></tr></thead><tbody><tr><td>source</td><td>source</td><td>ACRONLY.NEF</td></tr><tr><td>acr</td><td>lightroom-acr</td><td>ACRONLY.acr</td></tr></tbody></table></section><section><h3>group-002</h3><table><thead><tr><th>Role</th><th>Relation</th><th>Path</th></tr></thead><tbody><tr><td>source</td><td>source</td><td>AMBIG/FRAME.ARW</td></tr></tbody></table></section><section><h3>group-003</h3><table><thead><tr><th>Role</th><th>Relation</th><th>Path</th></tr></thead><tbody><tr><td>source</td><td>source</td><td>AMBIG/FRAME.JPG</td></tr></tbody></table></section><section><h3>group-004</h3><table><thead><tr><th>Role</th><th>Relation</th><th>Path</th></tr></thead><tbody><tr><td>source</td><td>source</td><td>BROKEN/BROKEN.NEF</td></tr><tr><td>xmp</td><td>lightroom-xmp</td><td>BROKEN/BROKEN.xmp</td></tr></tbody></table></section><section><h3>group-005</h3><table><thead><tr><th>Role</th><th>Relation</th><th>Path</th></tr></thead><tbody><tr><td>source</td><td>source</td><td>DUAL/DUAL.ARW</td></tr><tr><td>xmp</td><td>darktable-primary</td><td>DUAL/DUAL.ARW.xmp</td></tr><tr><td>xmp</td><td>lightroom-xmp</td><td>DUAL/DUAL.xmp</td></tr></tbody></table></section>
+</body>
+</html>

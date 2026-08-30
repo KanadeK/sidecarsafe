@@ -1,0 +1,114 @@
+{
+  "findings": [
+    {
+      "code": "SS007",
+      "message": "ACR companion is present without a paired XMP sidecar",
+      "related": [
+        "ACRONLY.acr"
+      ],
+      "severity": "warning",
+      "subject": "ACRONLY.NEF"
+    },
+    {
+      "code": "SS002",
+      "message": "sidecar matches multiple source photos and has no decisive XMP evidence",
+      "related": [
+        "AMBIG/FRAME.ARW",
+        "AMBIG/FRAME.JPG"
+      ],
+      "severity": "error",
+      "subject": "AMBIG/FRAME.xmp"
+    },
+    {
+      "code": "SS003",
+      "message": "XMP is not well-formed XML: unbound prefix: line 1, column 0",
+      "related": [],
+      "severity": "error",
+      "subject": "BROKEN/BROKEN.xmp"
+    },
+    {
+      "code": "SS006",
+      "message": "source has multiple primary XMP sidecars from competing conventions",
+      "related": [
+        "DUAL/DUAL.ARW.xmp",
+        "DUAL/DUAL.xmp"
+      ],
+      "severity": "warning",
+      "subject": "DUAL/DUAL.ARW"
+    },
+    {
+      "code": "SS001",
+      "message": "sidecar has no source photo under a documented naming rule",
+      "related": [],
+      "severity": "error",
+      "subject": "LOST.xmp"
+    }
+  ],
+  "groups": [
+    {
+      "id": "group-001",
+      "members": [
+        {
+          "path": "ACRONLY.acr",
+          "relation": "lightroom-acr",
+          "role": "acr",
+          "version": null
+        }
+      ],
+      "source": "ACRONLY.NEF"
+    },
+    {
+      "id": "group-002",
+      "members": [],
+      "source": "AMBIG/FRAME.ARW"
+    },
+    {
+      "id": "group-003",
+      "members": [],
+      "source": "AMBIG/FRAME.JPG"
+    },
+    {
+      "id": "group-004",
+      "members": [
+        {
+          "path": "BROKEN/BROKEN.xmp",
+          "relation": "lightroom-xmp",
+          "role": "xmp",
+          "version": null
+        }
+      ],
+      "source": "BROKEN/BROKEN.NEF"
+    },
+    {
+      "id": "group-005",
+      "members": [
+        {
+          "path": "DUAL/DUAL.ARW.xmp",
+          "relation": "darktable-primary",
+          "role": "xmp",
+          "version": null
+        },
+        {
+          "path": "DUAL/DUAL.xmp",
+          "relation": "lightroom-xmp",
+          "role": "xmp",
+          "version": null
+        }
+      ],
+      "source": "DUAL/DUAL.ARW"
+    }
+  ],
+  "schema": "sidecarsafe-audit",
+  "schema_version": 1,
+  "summary": {
+    "errors": 3,
+    "groups": 5,
+    "recognized_files": 11,
+    "unresolved_sidecars": 2,
+    "warnings": 2
+  },
+  "unresolved_sidecars": [
+    "AMBIG/FRAME.xmp",
+    "LOST.xmp"
+  ]
+}

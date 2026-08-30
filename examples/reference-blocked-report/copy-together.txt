@@ -1,0 +1,24 @@
+SidecarSafe copy-together groups
+
+group-001
+  source  ACRONLY.NEF
+  acr     ACRONLY.acr
+
+group-002
+  source  AMBIG/FRAME.ARW
+
+group-003
+  source  AMBIG/FRAME.JPG
+
+group-004
+  source  BROKEN/BROKEN.NEF
+  xmp     BROKEN/BROKEN.xmp
+
+group-005
+  source  DUAL/DUAL.ARW
+  xmp     DUAL/DUAL.ARW.xmp
+  xmp     DUAL/DUAL.xmp
+
+Unresolved sidecars (do not migrate as a trusted family)
+  unresolved AMBIG/FRAME.xmp
+  unresolved LOST.xmp

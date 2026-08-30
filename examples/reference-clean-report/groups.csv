@@ -1,0 +1,7 @@
+group_id,source,path,role,relation,version
+group-001,darktable/LAKE.CR3,darktable/LAKE.CR3,source,source,
+group-001,darktable/LAKE.CR3,darktable/LAKE.CR3.xmp,xmp,darktable-primary,
+group-001,darktable/LAKE.CR3,darktable/LAKE_01.CR3.xmp,xmp,darktable-duplicate,1
+group-002,lightroom/PORTRAIT.ARW,lightroom/PORTRAIT.ARW,source,source,
+group-002,lightroom/PORTRAIT.ARW,lightroom/PORTRAIT.acr,acr,lightroom-acr,
+group-002,lightroom/PORTRAIT.ARW,lightroom/PORTRAIT.xmp,xmp,lightroom-xmp,

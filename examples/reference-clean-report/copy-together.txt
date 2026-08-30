@@ -1,0 +1,11 @@
+SidecarSafe copy-together groups
+
+group-001
+  source  darktable/LAKE.CR3
+  xmp     darktable/LAKE.CR3.xmp
+  xmp     darktable/LAKE_01.CR3.xmp
+
+group-002
+  source  lightroom/PORTRAIT.ARW
+  acr     lightroom/PORTRAIT.acr
+  xmp     lightroom/PORTRAIT.xmp

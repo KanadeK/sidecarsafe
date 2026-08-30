@@ -7,8 +7,8 @@
 - [x] Add failing tests and implementation for audit findings and required-sidecar policy.
 - [x] Add failing tests and implementation for deterministic JSON/CSV/text/HTML reports.
 - [x] Add failing tests and implementation for CLI exit codes and transactional output.
-- [ ] Commit clean and blocking examples with expected behavior.
-- [ ] Complete README, architecture, rules, repair guide, security policy, contribution guide, changelog, and release notes.
+- [x] Commit clean and blocking examples with expected behavior.
+- [x] Complete README, architecture, rules, repair guide, security policy, contribution guide, changelog, and release notes.
 - [ ] Add locked development environment, release builder, CI matrix, and tag Release workflow.
 - [ ] Pass the complete local gate and self-review without skipped or weakened assertions.
 - [ ] Commit atomic increments with clean author and secret hygiene.

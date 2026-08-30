@@ -1,0 +1,51 @@
+{
+  "findings": [],
+  "groups": [
+    {
+      "id": "group-001",
+      "members": [
+        {
+          "path": "darktable/LAKE.CR3.xmp",
+          "relation": "darktable-primary",
+          "role": "xmp",
+          "version": null
+        },
+        {
+          "path": "darktable/LAKE_01.CR3.xmp",
+          "relation": "darktable-duplicate",
+          "role": "xmp",
+          "version": 1
+        }
+      ],
+      "source": "darktable/LAKE.CR3"
+    },
+    {
+      "id": "group-002",
+      "members": [
+        {
+          "path": "lightroom/PORTRAIT.acr",
+          "relation": "lightroom-acr",
+          "role": "acr",
+          "version": null
+        },
+        {
+          "path": "lightroom/PORTRAIT.xmp",
+          "relation": "lightroom-xmp",
+          "role": "xmp",
+          "version": null
+        }
+      ],
+      "source": "lightroom/PORTRAIT.ARW"
+    }
+  ],
+  "schema": "sidecarsafe-audit",
+  "schema_version": 1,
+  "summary": {
+    "errors": 0,
+    "groups": 2,
+    "recognized_files": 6,
+    "unresolved_sidecars": 0,
+    "warnings": 0
+  },
+  "unresolved_sidecars": []
+}
