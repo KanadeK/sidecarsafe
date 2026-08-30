@@ -67,3 +67,12 @@ def test_committed_reference_reports_match_current_engine(tmp_path: Path) -> Non
             assert (generated / filename).read_bytes() == (
                 REPOSITORY / "examples" / reference / filename
             ).read_bytes()
+
+
+def test_committed_reference_reports_are_checked_out_with_lf() -> None:
+    for reference in ("reference-clean-report", "reference-blocked-report"):
+        for filename in REPORT_FILENAMES:
+            assert (
+                b"\r\n"
+                not in (REPOSITORY / "examples" / reference / filename).read_bytes()
+            )
